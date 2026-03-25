@@ -1,7 +1,87 @@
-# Resume Analyzer
+# 🚀 Resume Analyzer API
 
-A simple resume classification project using NLP and scikit-learn.
+A machine learning API that classifies resumes into job roles using NLP (TF-IDF + Logistic Regression).
 
+---
+
+## 🌐 Live Demo
+
+- API Base URL:  
+  https://resume-analyzer-z7vy.onrender.com/
+
+- Swagger Docs:  
+  https://resume-analyzer-z7vy.onrender.com/docs
+
+---
+
+## ⚡ Example Request
+
+POST `/predict`
+
+```json
+{
+  "text": "Python machine learning deep learning"
+}
+```
+
+## ✅ Example Response
+
+```json
+{
+  "prediction": "Data Science"
+}
+```
+
+---
+
+## 🧠 How It Works
+
+1. Input text (resume)
+2. TF-IDF vectorization
+3. Logistic Regression classification
+4. Label decoding
+5. API response via FastAPI
+
+---
+
+## 🛠 Tech Stack
+
+- Python
+- FastAPI
+- Scikit-learn
+- Pandas
+- Uvicorn
+- Joblib
+- Render (Deployment)
+
+---
+
+## 🧪 Run Locally
+
+```bash
+git clone https://github.com/Aqib137/Resume_Analyzer.git
+cd Resume_Analyzer
+
+pip install -r requirements.txt
+
+python train.py
+
+uvicorn api:app --reload
+```
+
+Open: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+
+---
+
+## 🚀 Deployment
+
+Deployed on Render:
+
+```bash
+uvicorn api:app --host 0.0.0.0 --port 10000
+```
+
+---
 
 ## Features
 
@@ -9,7 +89,6 @@ A simple resume classification project using NLP and scikit-learn.
 - REST API using FastAPI
 - Top-K predictions with confidence scores
 - Deployed on Render
-
 
 ## Project structure
 
@@ -93,3 +172,11 @@ Sample response:
 - `api.py` is currently empty and can be used for a separate REST API wrapper if needed.
 - `train.py` uses `latin-1` encoding for CSV loading to avoid encoding errors.
 - Update dataset and label mapping as needed.
+
+---
+
+⚠️ Note: This is a baseline model. Future improvements include:
+- Larger dataset
+- Better feature engineering
+- Confidence scoring
+- Resume-job matching
